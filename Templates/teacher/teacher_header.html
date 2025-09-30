@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="">
+  <meta name="author" content="">
+  <title>SB MATE</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:100,200,300,400,500,600,700,800,900" rel="stylesheet">
+
+  <!-- Bootstrap core CSS -->
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Additional CSS Files -->
+  <link rel="stylesheet" href="/static/assets/css/fontawesome.css">
+  <link rel="stylesheet" href="/static/assets/css/templatemo-grad-school.css">
+  <link rel="stylesheet" href="/static/assets/css/owl.css">
+  <link rel="stylesheet" href="/static/assets/css/lightbox.css">
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <!-- Bootstrap JS -->
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"></script>
+  <style>
+    /* ...your existing CSS... */
+  
+    body {
+      margin: 0;
+      padding: 0;
+    }
+  
+    .main-header {
+      margin-bottom: 0;
+    }
+  
+    .container {
+      margin-top: 0 !important;
+      padding-top: 20px;
+    }
+  </style>
+  <style>
+    /* Header Styling (No extra margin) */
+    header {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      margin-top: 0;
+    }
+
+    /* Navbar Styling */
+    .navbar {
+      background-color: #34495e;
+    }
+
+    .navbar-nav {
+      display: flex;
+      justify-content: flex-end;
+      width: 100%;
+    }
+
+    .navbar-nav li {
+      margin-left: 20px;
+    }
+
+    .navbar-nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      padding: 10px 15px;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-nav a:hover {
+      color: #FFD700;
+      border-bottom: 2px solid #FFD700;
+    }
+
+    .dropdown-menu {
+      background-color: #34495e;
+      border-radius: 5px;
+      min-width: 200px;
+    }
+
+    .dropdown-menu a {
+      color: white;
+      padding: 10px 15px;
+      text-decoration: none;
+    }
+
+    .dropdown-menu a:hover {
+      background-color: #3b4a56;
+    }
+
+    @media (max-width: 768px) {
+      .navbar-nav {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .navbar-nav li {
+        margin-left: 0;
+        margin-bottom: 10px;
+      }
+    }
+
+    /* Optional logo styling */
+    .main-header .logo a {
+      color: white;
+      font-size: 24px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .main-header {
+      padding: 10px 30px;
+      background-color: #34495e;
+    }
+
+    /* Remove margin from the container */
+    .container {
+      margin-top: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header Section -->
+  <header class="main-header clearfix" role="header">
+    <div class="logo">
+      <a href="/"><em>SB</em> MATE</a>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarTeacher" aria-controls="navbarTeacher" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarTeacher">
+        <ul class="navbar-nav">
+          <li class="nav-item">
+            <a class="nav-link active" href="/teacher_home">Home</a>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="teacherDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+              Faculty Menu
+            </a>
+            <div class="dropdown-menu" aria-labelledby="teacherDropdown">
+              <a class="dropdown-item" href="/teacher_view_notification">Notifications</a>
+              <a class="dropdown-item" href="/teacher_view_hall">Halls</a>
+              <a class="dropdown-item" href="/teacher_view_profile">My Profile</a>
+              <a class="dropdown-item" href="/teacher_view_hall_request">My Hall Requests</a>
+              
+            </div>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="/login">Logout</a>
+          </li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content Area -->
+  <div class="container mt-5">
+    <h2 class="text-center">Welcome, Teacher!</h2>
+    <!-- Your page content goes here -->
+  </div>
+
+</body>
+</html>

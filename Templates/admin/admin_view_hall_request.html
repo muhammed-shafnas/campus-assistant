@@ -1,0 +1,113 @@
+{% include 'admin/admin_header.html' %}
+
+<div class="container" style="min-height: 80vh;">
+    <br><br><br><br><br><br><br>
+
+    <h1 class="text-center mb-4">VIEW HALL REQUEST</h1>
+
+    <!-- Optional Search Bar -->
+    <div class="mb-3">
+        <input type="text" class="form-control" id="searchInput" placeholder="Search by Hall Name, Department, or Date">
+    </div>
+
+    <table class="table table-striped table-bordered table-hover">
+        <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Hall Name</th>
+                <th>Booked By</th>
+                <th>Department</th>
+                <th>Reserved On</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="hallRequestsTable">
+            {% if data %}
+                {% for i in data %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ i.HALL.name }}</td>
+                        <td>{{ i.TEACHER.name }}</td>
+                        <td>{{ i.TEACHER.DEPARTMENT.department }}</td>
+                        <td><strong>Date:</strong> {{ i.date }}<br><strong>Time: </strong>{{ i.Stime }} - {{ i.Etime }}</td>
+                        <td>
+                            <span class="badge 
+                              {% if i.status == 'accepted' %} bg-success
+                              {% elif i.status == 'rejected' %} bg-danger
+                              {% else %}bg-warning text-dark{% endif %}">
+                              {{ i.status }}
+                            </span>
+                        </td>
+                        <td>
+                            {% if i.status == 'accepted' %}
+                                <!-- If the status is Accepted, show the Reject button -->
+                                <a href="/admin_reject_hall_req/{{ i.id }}" class="btn btn-danger btn-sm">Reject</a>
+                            {% elif i.status == 'rejected' %}
+                                <!-- If the status is Rejected, show the Give Remarks button -->
+                                <a href="/admin_give_remarks/{{ i.id }}" class="btn btn-info btn-sm">Give Remarks</a>
+                            {% else %}
+                                <!-- If the status is neither Accepted nor Rejected, show both Accept and Reject buttons -->
+                                <a href="/admin_accept_hall_req/{{ i.id }}" class="btn btn-success btn-sm">Accept</a>
+                                <a href="/admin_reject_hall_req/{{ i.id }}" class="btn btn-danger btn-sm">Reject</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="7" class="text-center">No Hall Requests Available</td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+
+    <!-- Pagination Controls (if needed) -->
+    <nav aria-label="Page navigation example">
+        <ul class="pagination justify-content-center">
+            <li class="page-item {% if not data.has_previous %}disabled{% endif %}">
+                <a class="page-link" href="?page=1" aria-label="First">
+                    <span aria-hidden="true">&laquo;&laquo;</span>
+                </a>
+            </li>
+            <li class="page-item {% if not data.has_previous %}disabled{% endif %}">
+                <a class="page-link" href="?page={{ data.previous_page_number }}" aria-label="Previous">
+                    <span aria-hidden="true">&laquo;</span>
+                </a>
+            </li>
+            <li class="page-item {% if not data.has_next %}disabled{% endif %}">
+                <a class="page-link" href="?page={{ data.next_page_number }}" aria-label="Next">
+                    <span aria-hidden="true">&raquo;</span>
+                </a>
+            </li>
+            <li class="page-item {% if not data.has_next %}disabled{% endif %}">
+                <a class="page-link" href="?page={{ data.paginator.num_pages }}" aria-label="Last">
+                    <span aria-hidden="true">&raquo;&raquo;</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+</div>
+
+{% include 'public/public_footer.html' %}
+
+<script>
+// Simple Search Functionality for Table
+document.getElementById('searchInput').addEventListener('keyup', function() {
+    var searchTerm = this.value.toLowerCase();
+    var rows = document.querySelectorAll('#hallRequestsTable tr');
+
+    rows.forEach(function(row) {
+        var hallName = row.cells[1] ? row.cells[1].textContent.toLowerCase() : '';
+        var department = row.cells[3] ? row.cells[3].textContent.toLowerCase() : '';
+        var date = row.cells[4] ? row.cells[4].textContent.toLowerCase() : '';
+
+        if (hallName.includes(searchTerm) || department.includes(searchTerm) || date.includes(searchTerm)) {
+            row.style.display = '';
+        } else {
+            row.style.display = 'none';
+        }
+    });
+});
+</script>

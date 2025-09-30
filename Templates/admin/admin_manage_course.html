@@ -1,0 +1,84 @@
+{% include 'admin/admin_header.html' %}
+<div class="container" style="min-height: 80vh;">
+  <br><br><br><br><br><br><br>
+
+{% if s %}
+   
+<h1 align="center">EDIT COURSE</h1>
+<form method="post" action="" enctype="multipart/form-data">
+    <table class="table" style="width: 40%;" align="center">
+      <tr>
+        <th>DEPARTMENT</th>
+        <td>
+          <select name="department" class="form-control" required>
+            <option value=""disabled selected>Select department</option>
+              {% for i in data1 %}
+                  <option value="{{i.id}}">{{i.department}}</option>
+              {% endfor %}
+          </select>
+        </td>
+      </tr>
+      <tr>
+        <th>COURSE</th>
+        <td><input type="text" name="course" class="form-control" value="{{s.course_name}}" required></td>
+      </tr>
+      <tr>
+        <td colspan="2"><div align="center">
+          <input type="submit" name="submit" id="submit" value="Submit" class="btn btn-success">
+        </div></td>
+      </tr>
+    </table>
+</form>
+
+{% else %}  
+
+<h1 align="center">ADD COURSE</h1>
+<form method="post" action="" enctype="multipart/form-data">
+    <table class="table" style="width: 40%;" align="center">
+        <tr>
+            <th>DEPARTMENT</th>
+            <td>
+              <select name="department" class="form-control" required>
+                <option value="" selected disabled>select</option>
+                {% for i in data1 %}
+                  <option value="{{i.id}}">{{i.department}}</option>
+                {% endfor %}
+              </select>
+            </td>
+        </tr>
+        <tr>
+            <th>COURSE</th>
+            <td><input type="text" name="course" class="form-control" required></td>
+        </tr>
+        <tr>
+            <td colspan="2"><div align="center">
+            <input type="submit" name="submit" id="submit" value="Submit" class="btn btn-success">
+            </div></td>
+        </tr>
+    </table>
+</form>
+
+{% endif %}
+
+<h1 align="center">VIEW COURSE</h1>
+<table class="table" align="center">
+    <tr>
+        <th>SINO</th>
+        <th>DEPARTMENT</th>
+        <th>COURSE</th>
+        <th>ACTION</th>
+    </tr>
+    {% if data %}
+        {% for i in data %}
+            <tr>
+                <td>{{forloop.counter}}</td>
+                <td>{{i.DEPARTMENT.department}}</td>
+                <td>{{i.course_name}}</td>
+                <td><a href="/admin_edit_course/{{i.id}}" class="btn btn-info">update</a> <a href="/admin_delete_course/{{i.id}}" class="btn btn-danger">delete</a></td>
+            </tr>
+        {% endfor %}
+    {% endif %}
+</table>
+</div>
+
+{% include 'public/public_footer.html' %}

@@ -1,0 +1,75 @@
+{% include 'admin/admin_header.html' %}
+
+<div class="container py-5" style="min-height: 80vh;">
+    <br><br><br><br><br>
+
+    {% if s %}
+        <h2 class="text-center text-primary mb-4">Edit Notification</h2>
+        <form method="post" enctype="multipart/form-data" class="mx-auto" style="max-width: 500px;">
+            <div class="form-group">
+                <label><strong>Notification</strong></label>
+                <input type="text" name="notification" class="form-control" value="{{ s.notification }}" required placeholder="Enter Notification">
+            </div>
+            <div class="text-center">
+                <button type="submit" name="submit" class="btn btn-success px-4">Update</button>
+            </div>
+        </form>
+    {% else %}
+        <h2 class="text-center text-success mb-4">Add Notification</h2>
+        <form method="post" enctype="multipart/form-data" class="mx-auto" style="max-width: 500px;">
+            <div class="form-group">
+                <label><strong>Notification</strong></label>
+                <input type="text" name="notification" class="form-control" required placeholder="Enter Notification">
+            </div>
+            <div class="form-group">
+                <label><strong>To</strong></label>
+                <select name="target_user" class="form-control" required>
+                    <option value="" disabled selected>Select an option</option>
+                    <option value="students">Students</option>
+                    <option value="teachers">Teachers</option>
+                    <option value="all">All</option>
+                </select>
+            </div>
+            <div class="text-center">
+                <button type="submit" name="submit" class="btn btn-success px-4">Submit</button>
+            </div>
+        </form>
+    {% endif %}
+
+    <hr class="my-5">
+
+    <h2 class="text-center text-dark mb-4">View Notifications</h2>
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover shadow-sm text-center">
+            <thead class="thead-dark">
+                <tr>
+                    <th>S.No</th>
+                    <th>Notification</th>
+                    <th>Sent To</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if data %}
+                    {% for i in data %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td class="text-left">{{ i.notification }}</td>
+                            <td><span class="badge badge-info px-2 py-1">{{ i.type_user|title }}</span></td>
+                            <td>
+                                <a href="/admin_edit_notification/{{ i.id }}" class="btn btn-sm btn-outline-primary">Update</a>
+                                <a href="/admin_delete_notification/{{ i.id }}" class="btn btn-sm btn-outline-danger">Delete</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="4" class="text-muted">No notifications found.</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% include 'public/public_footer.html' %}

@@ -1,0 +1,32 @@
+{% include 'public/public_header.html' %}
+
+<script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+
+<!-- ***** Main Banner Area Start ***** -->
+<section class="section main-banner" id="top" data-section="section1">
+    <video autoplay muted loop id="bg-video">
+        <source src="/static/assets/images/course-video.mp4" type="video/mp4" />
+    </video>
+
+    <div class="video-overlay header-text">
+        <div class="caption">
+            <h6>Welcome To Campus Assistance</h6>
+            <h2><em>Your</em> Campus Experience</h2>
+            
+        </div>
+    </div>
+</section>
+
+
+                
+
+<df-messenger
+    intent="WELCOME"
+    chat-title="Admission Assistant"
+    agent-id="8dd04674-4173-4d54-b1b4-a902972f740c"
+    language-code="en">
+</df-messenger>
+
+
+
+{% include 'public/public_footer.html' %}

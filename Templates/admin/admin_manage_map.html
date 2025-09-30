@@ -1,0 +1,72 @@
+{% include 'admin/admin_header.html' %}
+
+<div class="container" style="min-height: 80vh;">
+    <br><br><br><br><br><br><br>
+
+    {% if s %}
+   
+    <h1 class="text-center">EDIT MAP</h1>
+    <form method="post" action="" enctype="multipart/form-data">
+        <div class="form-group text-center">
+            <table class="table table-bordered" style="width: 50%; margin: 0 auto;">
+                <tr>
+                    <th>MAP</th>
+                    <td><input type="file" name="map" class="form-control-file" required></td>
+                </tr>
+                <tr>
+                    <td colspan="2" class="text-center">
+                        <button type="submit" name="submit" id="submit" class="btn btn-success">Submit</button>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </form>
+
+    {% else %}  
+
+    <h1 class="text-center">ADD MAP</h1>
+    <form method="post" action="" enctype="multipart/form-data">
+        <div class="form-group text-center">
+            <table class="table table-bordered" style="width: 50%; margin: 0 auto;">
+                <tr>
+                    <th>MAP</th>
+                    <td><input type="file" name="map" class="form-control-file" required></td>
+                </tr>
+                <tr>
+                    <td colspan="2" class="text-center">
+                        <button type="submit" name="submit" id="submit" class="btn btn-success">Submit</button>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </form>
+
+    {% endif %}
+
+    <h1 class="text-center">VIEW MAP</h1>
+    <table class="table table-striped" style="width: 80%; margin: 0 auto;">
+        <thead>
+            <tr>
+                <th>SINO</th>
+                <th>MAP</th>
+                <th>ACTION</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% if data %}
+            {% for i in data %}
+                <tr>
+                    <td>{{forloop.counter}}</td>
+                    <td><img src="{{i.map}}" alt="{{i.map}}" style="width: 350px; height: auto;"></td>
+                    <td>
+                        <a href="/admin_edit_map/{{i.id}}" class="btn btn-info">Update</a>
+                        <a href="/admin_delete_map/{{i.id}}" class="btn btn-danger">Delete</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        {% endif %}
+        </tbody>
+    </table>
+</div>
+
+{% include 'public/public_footer.html' %}

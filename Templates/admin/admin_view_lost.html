@@ -1,0 +1,64 @@
+{% include 'admin/admin_header.html' %}
+
+<div class="container" style="min-height: 80vh;">
+    <br><br><br><br><br><br>
+
+    <h2 class="text-center mb-4" style="font-weight: bold;">View Lost Items</h2>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped table-hover text-center shadow" style="background-color: #ffffff; border-radius: 10px;">
+            <thead class="thead-dark">
+                <tr style="background-color: #343a40; color: white;">
+                    <th>SINO</th>
+                    <th>STUDENT</th>
+                    <th>DEPARTMENT</th>
+                    <th>DATE LOST</th>
+                    <th>STATUS</th>
+                    <th>APPROVAL STATUS</th>
+                    <th>SHOW DETAILS</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if data %}
+                    {% for i in data %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ i.USER.name }}</td>
+                            <td>{{ i.department }}</td>
+                            <td>{{ i.date }}</td>
+                            <td>
+                        
+                                {% if i.status == 'found' %}
+                                    <span class="badge badge-success">{{ i.status }}</span>
+                                {% elif i.status == 'lost' %}
+                                    <span class="badge badge-danger">{{ i.status }}</span>
+                                {% else %}
+                                    {{ i.status }}
+                                {% endif %}
+                            </td>
+                            <td>
+                        
+                                {% if i.approval_status == 'approved' %}
+                                    <span class="badge badge-success">{{ i.approval_status }}</span>
+                                {% elif i.approval_status == 'disapproved' %}
+                                    <span class="badge badge-danger">{{ i.approval_status }}</span>
+                                {% else %}
+                                    {{ i.approval_status }}
+                                {% endif %}
+                            </td>
+                            <td>
+                                <a href="/admin_manage_lost/{{i.id}}" class="btn btn-info btn-sm">Details</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="6">No lost items found.</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% include 'public/public_footer.html' %}

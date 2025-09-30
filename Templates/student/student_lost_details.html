@@ -1,0 +1,55 @@
+{% include 'student/student_header.html' %}
+
+<div class="container py-5" style="min-height: 80vh;">
+    <h2 class="text-center mb-5" style="font-weight: bold; color: #2c3e50;">Lost Item Details</h2>
+
+    {% if data %}
+        <div class="row justify-content-center">
+            <div class="col-md-8 shadow p-4 rounded" style="background-color: #ffffff;">
+                <!-- Image -->
+                <div class="text-center mb-4">
+                    <img src="{{ data.photo }}" alt="Lost Item Image" style="width: 100%; max-width: 500px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                </div>
+
+                <!-- Details -->
+                <div class="row text-center">
+                    <div class="col-md-6 mb-3">
+                        <h6 class="text-muted">Lost At</h6>
+                        <p class="text-dark font-weight-bold">{{ data.location }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <h6 class="text-muted">Department</h6>
+                        <p class="text-dark font-weight-bold">{{ data.department }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <h6 class="text-muted">Date</h6>
+                        <p class="text-dark font-weight-bold">{{ data.date }}</p>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <h6 class="text-muted">Status</h6>
+                        {% if data.status == 'found' %}
+                            <span class="badge badge-success px-3 py-2">Found</span>
+                        {% elif data.status == 'lost' %}
+                            <span class="badge badge-danger px-3 py-2">Lost</span>
+                        {% else %}
+                            <span class="badge badge-warning px-3 py-2">{{ data.status }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Found Button -->
+                <div class="text-center mt-4">
+                    
+                    <a href="/student_report_found/{{data.id}}" class="btn btn-success btn-lg px-5 shadow">Mark as Found</a>
+                
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="text-center text-muted mt-5">
+            <p>No lost items found.</p>
+        </div>
+    {% endif %}
+</div>
+
+{% include 'public/public_footer.html' %}

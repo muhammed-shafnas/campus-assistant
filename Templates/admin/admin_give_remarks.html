@@ -1,0 +1,50 @@
+{% include 'admin/admin_header.html' %}
+
+<div class="container" style="min-height: 80vh;">
+    <br><br><br><br><br><br><br>
+
+    <h1 align="center">GIVE REMARKS FOR HALL REQUEST</h1>
+    
+    <form method="post" action="" enctype="multipart/form-data">
+        <table class="table" style="width: 60%;" align="center">
+            <tr>
+                <th>HALL</th>
+                <td>{{ hall_request.HALL.name }}</td>
+            </tr>
+            <tr>
+                <th>BOOKED BY</th>
+                <td>{{ hall_request.TEACHER.name }}</td>
+            </tr>
+            <tr>
+                <th>DATE</th>
+                <td>{{ hall_request.date }}</td>
+            </tr>
+            <tr>
+                <th>START TIME</th>
+                <td>{{ hall_request.Stime }}</td>
+            </tr>
+            <tr>
+                <th>END TIME</th>
+                <td>{{ hall_request.Etime }}</td>
+            </tr>
+            <tr>
+                <th>STATUS</th>
+                <td><span class="badge bg-danger">{{ hall_request.status }}</span></td>
+            </tr>
+            <tr>
+                <th>REMARKS</th>
+                <td>
+                    <textarea name="remarks" class="form-control" rows="4" required>{{ hall_request.remarks }}</textarea>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center">
+                    <input type="submit" name="submit" value="Save Remarks" class="btn btn-success">
+                </td>
+            </tr>
+        </table>
+    </form>
+
+</div>
+
+{% include 'public/public_footer.html' %}

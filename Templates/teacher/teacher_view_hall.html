@@ -1,0 +1,34 @@
+{% include 'teacher/teacher_header.html' %}
+
+<div class="container py-5" style="min-height: 80vh;">
+    <h1 class="text-center mb-5">VIEW HALL</h1>
+
+    <div class="table-responsive">
+        <table class="table table-hover table-bordered shadow-lg">
+            <thead class="table-dark">
+                <tr>
+                    <th>SINO</th>
+                    <th>HALL NAME</th>
+                    <th>CAPACITY</th>
+                    <th>ACTION</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% if data %}
+                {% for i in data %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ i.name }}</td>
+                        <td>{{ i.capacity }}</td>
+                        <td>
+                            <a href="/teacher_book_hall_1/{{ i.id }}" class="btn btn-primary">BOOK</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% include 'public/public_footer.html' %}

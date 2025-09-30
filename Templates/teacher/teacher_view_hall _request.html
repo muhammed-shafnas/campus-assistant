@@ -1,0 +1,51 @@
+{% include 'teacher/teacher_header.html' %}
+
+<div class="container py-5" style="min-height: 80vh;">
+    <h1 class="text-center mb-5">VIEW HALL REQUEST</h1>
+
+    <div class="table-responsive">
+        <table class="table table-hover table-bordered shadow-lg">
+            <thead class="table-dark">
+                <tr>
+                    <th>SINO</th>
+                    <th>HALL NAME</th>
+                    <th>RESERVED ON</th>
+                    <th>STATUS</th>
+                    <th>REMARKS</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% if data %}
+                {% for i in data %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ i.HALL.name }}</td>
+                        <td>
+                            <strong>Date:</strong> {{ i.date }}<br>
+                            <strong>Start Time:</strong> {{ i.Stime }}<br>
+                            <strong>End Time:</strong> {{ i.Etime }}
+                        </td>
+                        <td>
+                            <span class="badge 
+                                {% if i.status == 'accepted' %} bg-success 
+                                {% elif i.status == 'rejected' %} bg-danger
+                                {% else %} bg-warning {% endif %}">
+                                {{ i.status }}
+                            </span>
+                        </td>
+                        <td>
+                            {% if i.status == 'rejected' %}
+                                {{ i.remarks }}
+                            {% else %}
+                                No remarks available
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% include 'public/public_footer.html' %}

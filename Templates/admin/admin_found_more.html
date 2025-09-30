@@ -1,0 +1,53 @@
+{% include 'admin/admin_header.html' %}
+
+<div class="container py-5" style="min-height: 80vh;">
+    <br><br>
+    <h3 class="text-center mb-4 font-weight-bold text-dark">Found Item Verification</h3>
+
+    <div class="table-responsive">
+        <table class="table table-hover table-bordered shadow-lg" style="border-radius: 12px; overflow: hidden;">
+            <thead class="thead-dark" style="background-color: #2c3e50;">
+                <tr class="text-white text-center">
+                    <th>Reporter Name</th>
+                    <th>Reporter Email</th>
+                    <th>Date Found</th>
+                    <th>Mobile Number</th>
+                    <th>Found Location</th>
+                    <th>Department</th>
+                    <th>Verify</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if i %}
+                    {% for item in i %}
+                        {% if item.under_review == 'true' %}
+                            <!-- If the item is not under review -->
+                            <tr class="text-center align-middle">
+                                <td class="font-weight-bold">{{ item.name }}</td>
+                                <td class="text-muted">{{ item.email }}</td>
+                                <td><span class="badge badge-info px-3 py-2">{{ item.found_date }}</span></td>
+                                <td class="text-muted">{{ item.mobile }}</td>
+                                <td>{{ item.location }}</td>
+                                <td><span class="badge badge-light">{{ item.department }}</span></td>
+                                <td>
+                                    {% if item.LOST.status == 'found' %}
+                                        <span class="badge badge-success">Already Verified</span>
+                                    {% else %}
+                                        <a href="/admin_verified_found/{{ item.id }}" class="btn btn-sm btn-success mb-1">Verify</a><br>
+                                        <a href="/admin_reject_found/{{ item.id }}" class="btn btn-sm btn-danger">Reject</a>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endif %}
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">No report available for verification.</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% include 'public/public_footer.html' %}

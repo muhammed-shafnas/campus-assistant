@@ -1,0 +1,74 @@
+{% include 'teacher/teacher_header.html' %}
+
+<div class="container" style="min-height: 80vh;">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <form method="post" class="p-4 shadow-sm bg-light rounded" onsubmit="return validateTimes()">
+                <h1 class="text-center mb-4">Book Hall</h1>
+
+                {% if data %}
+                {% for i in data %}
+                <div class="text-center mb-4">
+                    <img src="{{ i.photo }}" alt="Hall Image" class="img-fluid rounded shadow-sm" style="max-width: 100%; height: auto; max-height: 300px;">
+                </div>
+                {% endfor %}
+                {% endif %}
+
+                <div class="mb-3">
+                    <label for="date" class="form-label">Date</label>
+                    <input type="date" name="date" class="form-control" required min="{{ today }}">
+                </div>
+
+                <div class="mb-3">
+                    <label for="Stime" class="form-label">Start Time</label>
+                    <select name="Stime" class="form-control" required>
+                        <option value="" disabled selected>Select start time</option>
+                        <option value="09:00">09:00</option>
+                        <option value="10:00">10:00</option>
+                        <option value="11:00">11:00</option>
+                        <option value="12:00">12:00</option>
+                        <option value="13:00">13:00</option>
+                        <option value="14:00">14:00</option>
+                        <option value="15:00">15:00</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="Etime" class="form-label">End Time</label>
+                    <select name="Etime" class="form-control" required>
+                        <option value="" disabled selected>Select end time</option>
+                        <option value="10:00">10:00</option>
+                        <option value="11:00">11:00</option>
+                        <option value="12:00">12:00</option>
+                        <option value="13:00">13:00</option>
+                        <option value="14:00">14:00</option>
+                        <option value="15:00">15:00</option>
+                        <option value="16:00">16:00</option>
+                    </select>
+                </div>
+
+                <div class="d-flex justify-content-center">
+                    <input type="submit" name="submit" class="btn btn-info btn-lg w-50">
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% include 'public/public_footer.html' %}
+
+<script>
+    function validateTimes() {
+        var startTime = document.querySelector("select[name='Stime']").value;
+        var endTime = document.querySelector("select[name='Etime']").value;
+
+        // Ensure start time is before end time
+        if (startTime && endTime) {
+            if (startTime >= endTime) {
+                alert("End time must be later than start time!");
+                return false;
+            }
+        }
+        return true;
+    }
+</script>

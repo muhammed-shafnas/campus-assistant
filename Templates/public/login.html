@@ -1,0 +1,30 @@
+{% include 'public/public_header.html' %}
+<br><br><br><br><br><br>
+
+<div style="min-height: 80vh; background-image: url('/static/assets/images/college.jpg'); background-size: cover; background-position: center">
+    <br><br><br><br>
+    <div class="row justify-content-center align-items-center" style="height: 100%;">
+        <div class="col-lg-4 col-md-6 col-sm-8" style="background-color: rgba(255, 255, 255, 0.85); padding: 20px; border-radius: 8px; box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);">
+            <h2 align="center" style="margin-bottom: 20px; font-size: 24px;">LOGIN</h2>
+
+            <form action="" method="post">
+                <table class="table" style="width: 100%;" align="center">
+                    <tr>
+                        <th style="width: 35%;">Username</th>
+                        <td><input type="text" name="uname" class="form-control" required></td>
+                    </tr>
+                    <tr>
+                        <th>Password</th>
+                        <td><input type="password" name="password" class="form-control" required></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td><input type="submit" name="submit" class="btn btn-info w-100" value="LOGIN"></td>
+                    </tr>
+                </table>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% include 'public/public_footer.html' %}

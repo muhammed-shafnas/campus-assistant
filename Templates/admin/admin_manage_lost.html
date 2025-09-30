@@ -1,0 +1,53 @@
+{% include 'admin/admin_header.html' %}
+
+<div class="container" style="min-height: 80vh;">
+    <br><br><br><br><br><br><br>
+
+  
+
+    <table class="table table-bordered text-center" style="width: 90%; margin: auto;">
+        <thead class="thead-dark">
+            <tr>
+                <th colspan="5">Lost Items</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if data %}
+               
+                    <!-- Row for image -->
+                    <tr>
+                        <td colspan="5" style="text-align: center;">
+                            <img src="{{ data.photo }}" alt="img" style="width: 500px; height: auto; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.2);">
+                        </td>
+                    </tr>
+                    <!-- Row for details -->
+                    <tr>
+                        <td><strong>Object</strong><br>{{ data.object }}</td>
+                        <td><strong>Description</strong><br>{{ data.description }}</td>
+                        <td><strong>Date</strong><br>{{ data.date }}</td>
+                       
+                        <td>
+                            <strong>Action</strong><br>
+                            {% if data.approval_status == 'approved' %}
+    <span style="color: green; font-weight: bold;"> Already Approved</span>
+{% elif data.approval_status == 'disapproved' %}
+    <span style="color: red; font-weight: bold;">Already Disapproved</span>
+                            {% else %}
+                                <!-- If the status is neither Accepted nor Rejected, show both Accept and Reject buttons -->
+                                <a href="/admin_approve_lost/{{ data.id }}" class="btn btn-success btn-sm">Approve</a>
+                                <a href="/admin_disapprove_lost/{{ data.id }}" class="btn btn-danger btn-sm">Disapprove</a>
+                            {% endif %}
+                          
+                        </td>
+                    </tr>
+               
+            {% else %}
+                <tr>
+                    <td colspan="5">No lost items found.</td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+
+{% include 'public/public_footer.html' %}

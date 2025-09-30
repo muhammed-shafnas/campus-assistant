@@ -1,0 +1,53 @@
+
+
+<footer style="background-color: #2c3e50; color: #ecf0f1; padding: 30px 0; text-align: center;">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-12">
+        <p>&copy; 2025 SB MATE. All rights reserved.</p>
+        <div style="margin-top: 10px;">
+          <!-- Social Media Icons -->
+          <a href="#" class="fa fa-facebook" style="color: #ecf0f1; margin: 0 10px; font-size: 18px;"></a>
+          <a href="#" class="fa fa-twitter" style="color: #ecf0f1; margin: 0 10px; font-size: 18px;"></a>
+          <a href="#" class="fa fa-linkedin" style="color: #ecf0f1; margin: 0 10px; font-size: 18px;"></a>
+          <a href="#" class="fa fa-instagram" style="color: #ecf0f1; margin: 0 10px; font-size: 18px;"></a>
+        </div>
+        <p style="margin-top: 10px;">
+          Designed by <a href="https://sbmate.com" target="_parent" style="color: #ecf0f1;">SB Mate</a> | 
+          Distributed By: <a href="https://sbmate.com" target="_blank" style="color: #ecf0f1;">SB Mate</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script src="/static/vendor/jquery/jquery.min.js"></script>
+<script src="/static/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/static/assets/js/custom.js"></script>
+
+<script>
+  // Active menu item on scroll
+  $(window).scroll(function () {
+    var scrollPosition = $(this).scrollTop();
+    $('.section').each(function () {
+      var sectionPosition = $(this).offset().top;
+      if (scrollPosition >= sectionPosition - 80) {
+        var sectionId = $(this).data('section');
+        $('.nav li').removeClass('active');
+        $('a[href="#' + sectionId + '"]').parent().addClass('active');
+      }
+    });
+  });
+
+  // Smooth scrolling to section on link click
+  $('.nav a').on('click', function (e) {
+    e.preventDefault();
+    var targetSection = $(this).attr('href');
+    $('html, body').animate({
+      scrollTop: $(targetSection).offset().top
+    }, 800);
+  });
+</script>
+</body>
+</html>
